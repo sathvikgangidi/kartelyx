@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Article | Kartelyx</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="stylesheet" href="../css/article.css">
+
+</head>
+
+<body>
+
+    <header>
+
+        <nav class="navbar">
+
+            <a href="../index.html" class="logo">
+                Kartel<span>yx</span>
+            </a>
+
+            <ul class="nav-links">
+                <li>
+                    <a href="../index.html">Blog</a>
+                </li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <main class="article-container">
+
+        <nav class="breadcrumb">
+
+            <a href="../index.html">Blog</a>
+
+            <span>/</span>
+
+            <span id="breadcrumbTitle">Article</span>
+
+        </nav>
+
+
+        <a href="../index.html" class="back-btn">
+
+            &larr; Back to Blog
+
+        </a>
+
+
+        <div id="articleLoading" role="status">
+
+            <div class="spinner"></div>
+
+            <p>Loading article...</p>
+
+        </div>
+
+
+        <article class="full-article"
+                 id="articleContent"
+                 hidden>
+
+            <span class="article-category"
+                  id="articleCategory">
+            </span>
+
+            <h1 id="articleTitle"></h1>
+
+            <p class="article-subtitle"
+               id="articleDescription">
+            </p>
+
+            <div class="author-info">
+
+                <div class="author-avatar">KX</div>
+
+                <div>
+
+                    <h4 id="articleAuthor"></h4>
+
+                    <p id="articleDate"></p>
+
+                </div>
+
+            </div>
+
+
+            <img class="article-banner"
+                 id="articleImage"
+                 alt="">
+
+
+            <div class="article-body">
+
+                <h2>Overview</h2>
+
+                <p id="articleBody"></p>
+
+                <p id="fullArticleNotice">
+                    Full article content is not available yet.
+                </p>
+
+                <a id="fullArticleLink"
+                   class="read-btn"
+                   hidden>
+
+                    Read Full Article &rarr;
+
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <div id="errorMessage" role="alert" hidden>
+
+            <h3>Article Not Found or Unavailable</h3>
+
+            <p>
+                Please return to the blog and try again.
+            </p>
+
+            <a href="../index.html" class="read-btn">
+
+                Back to Blog
+
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <footer class="article-footer">
+
+        <h2>Kartelyx</h2>
+
+        <p>Intelligent Product Discovery Platform</p>
+
+        <p>&copy; 2026 Kartelyx. All rights reserved.</p>
+
+    </footer>
+
+
+    <script>
+
+        "use strict";
+
+        const params = new URLSearchParams(
+
+            window.location.search
+
+        );
+
+        const slug = params.get("slug");
+
+
+        const staticArticles = {
+
+            featured: "featured.html",
+
+            smartphones: "smartphones.html",
+
+            laptops: "laptops.html",
+
+            headphones: "headphones.html",
+
+            smartwatch: "smartwatch.html",
+
+            tablet: "tablet.html",
+
+            shopping: "shopping.html"
+
+        };
+
+
+        const categoryLabels = {
+
+            "technology": "Technology",
+
+            "comparisons": "Comparisons",
+
+            "buying-guides": "Buying Guides",
+
+            "reviews": "Product Reviews",
+
+            "shopping-tips": "Shopping Tips"
+
+        };
+
+
+        async function loadArticle() {
+
+            try {
+
+                if (!slug) {
+
+                    throw new Error("Missing article slug");
+
+                }
+
+
+                const url = slug === "featured"
+
+                    ? "/api/blogs/featured"
+
+                    : `/api/blogs/${encodeURIComponent(slug)}`;
+
+
+                const response = await fetch(url, {
+
+                    cache: "no-store"
+
+                });
+
+
+                if (!response.ok) {
+
+                    throw new Error("Article not found");
+
+                }
+
+
+                const result = await response.json();
+
+
+                const blog = slug === "featured"
+
+                    ? result.data.find(
+
+                        item => item.slug === slug
+
+                    )
+
+                    : result.data;
+
+
+                if (!result.success || !blog) {
+
+                    throw new Error("Article not found");
+
+                }
+
+
+                document.title = blog.title + " | Kartelyx";
+
+
+                document.getElementById(
+
+                    "breadcrumbTitle"
+
+                ).textContent = blog.title;
+
+
+                document.getElementById(
+
+                    "articleCategory"
+
+                ).textContent =
+
+                    categoryLabels[blog.category] || blog.category;
+
+
+                document.getElementById(
+
+                    "articleTitle"
+
+                ).textContent = blog.title;
+
+
+                document.getElementById(
+
+                    "articleDescription"
+
+                ).textContent = blog.description;
+
+
+                document.getElementById(
+
+                    "articleAuthor"
+
+                ).textContent = blog.author;
+
+
+                const formattedDate = new Date(blog.date)
+
+                    .toLocaleDateString("en-US", {
+
+                        year: "numeric",
+
+                        month: "long",
+
+                        day: "numeric",
+
+                        timeZone: "UTC"
+
+                    });
+
+
+                document.getElementById(
+
+                    "articleDate"
+
+                ).textContent =
+
+                    `${formattedDate} | ${blog.readingTime} min read`;
+
+
+                const image = document.getElementById(
+
+                    "articleImage"
+
+                );
+
+                image.src = blog.image ||
+
+                    "/blog/images/featured.jpg";
+
+                image.alt = blog.title;
+
+
+                document.getElementById(
+
+                    "articleBody"
+
+                ).textContent = blog.description;
+
+
+                if (Object.hasOwn(staticArticles, slug)) {
+
+                    const link = document.getElementById(
+
+                        "fullArticleLink"
+
+                    );
+
+                    link.href = staticArticles[slug];
+
+                    link.hidden = false;
+
+                    document.getElementById(
+
+                        "fullArticleNotice"
+
+                    ).hidden = true;
+
+                }
+
+
+                document.getElementById(
+
+                    "articleContent"
+
+                ).hidden = false;
+
+
+            } catch (error) {
+
+                console.error(error);
+
+                document.getElementById(
+
+                    "errorMessage"
+
+                ).hidden = false;
+
+
+            } finally {
+
+                document.getElementById(
+
+                    "articleLoading"
+
+                ).hidden = true;
+
+            }
+
+        }
+
+
+        loadArticle();
+
+    </script>
+
+</body>
+
+</html>

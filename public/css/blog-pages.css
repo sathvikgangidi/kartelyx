@@ -1,0 +1,240 @@
+/* ======================================
+   KARTELYX EJS BLOG PAGES
+====================================== */
+
+:root {
+    --primary-color: #14233b;
+    --secondary-color: #2563eb;
+    --accent-color: #60a5fa;
+    --light-background: #edf4ff;
+    --muted-color: #64748b;
+    --border-color: #e2e8f0;
+}
+
+
+/* PAGE LAYOUT */
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+
+/* NAVIGATION */
+
+.page-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+}
+
+.page-nav-links a {
+    color: white;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.page-nav-links a:hover,
+.page-nav-links a.active {
+    color: var(--accent-color);
+}
+
+
+/* CATEGORY LINKS */
+
+.category-buttons a {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.category-btn.active {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+
+/* PAGE BANNER */
+
+.page-banner {
+    background-color: var(--light-background);
+    padding: 70px 20px;
+    text-align: center;
+}
+
+.page-banner h1 {
+    font-size: 45px;
+    color: var(--primary-color);
+    margin: 20px 0;
+}
+
+.page-banner p {
+    color: var(--muted-color);
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.page-banner .search-box {
+    margin: 25px auto 0;
+}
+
+
+/* RESULT COUNT */
+
+.result-count {
+    color: var(--muted-color);
+    font-size: 14px;
+    margin: 15px 0 25px;
+}
+
+
+/* FEATURED ARTICLES */
+
+.featured-card {
+    margin-bottom: 25px;
+}
+
+
+/* EMPTY RESULTS */
+
+.empty-state {
+    background-color: white;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    text-align: center;
+    padding: 60px 25px;
+}
+
+.empty-state h2,
+.empty-state h3 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.empty-state p {
+    color: var(--muted-color);
+    margin-bottom: 25px;
+}
+
+
+/* TABLE OF CONTENTS */
+
+.table-of-contents {
+    background-color: var(--light-background);
+    border-radius: 12px;
+    border-left: 4px solid var(--secondary-color);
+    padding: 25px 30px;
+    margin: 30px 0;
+}
+
+.table-of-contents h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.table-of-contents ol {
+    padding-left: 25px;
+}
+
+.table-of-contents li {
+    margin-bottom: 10px;
+}
+
+.table-of-contents a {
+    color: var(--secondary-color);
+    text-decoration: none;
+}
+
+.table-of-contents a:hover {
+    text-decoration: underline;
+}
+
+
+/* ARTICLE SECTIONS */
+
+.article-body section {
+    scroll-margin-top: 25px;
+}
+
+.article-banner {
+    display: block;
+    margin-top: 25px;
+}
+
+.related-content a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+
+/* BACK BUTTON */
+
+.back-btn {
+    display: inline-block;
+    color: var(--secondary-color);
+    font-weight: 600;
+    text-decoration: none;
+    margin-bottom: 25px;
+}
+
+
+/* FOOTER */
+
+.page-footer {
+    background-color: var(--primary-color);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.page-footer h3 {
+    font-size: 18px;
+    margin: 15px 0;
+}
+
+.page-footer p {
+    color: #cbd5e1;
+    font-size: 14px;
+    margin: 12px 0;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .page-nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        width: 100%;
+    }
+
+    .page-banner {
+        padding: 45px 20px;
+    }
+
+    .page-banner h1 {
+        font-size: 32px;
+    }
+
+    .page-banner p {
+        font-size: 15px;
+    }
+
+    .table-of-contents {
+        padding: 20px;
+    }
+
+    .empty-state {
+        padding: 40px 20px;
+    }
+
+}

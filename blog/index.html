@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Blog | Kartelyx</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+
+            <a href="#" class="logo">
+                Kartelyx
+            </a>
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu"
+                aria-expanded="false" aria-controls="navLinks">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Compare</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="index.html" class="active">Blog</a></li>
+                <li><a href="#" class="login-btn">Login</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+
+        <section class="hero">
+
+            <p class="hero-label">
+                Welcome to the Kartelyx Blog
+            </p>
+
+            <h1>
+                Discover More.
+                <span>Shop Smarter.</span>
+            </h1>
+
+            <p class="hero-description">
+                Explore expert product reviews, smart comparisons, buying guides and the latest technology trends.
+            </p>
+
+            <!-- Search Bar -->
+
+            <form class="search-box" id="searchForm">
+
+                <input type="search" id="searchInput" placeholder="Search articles, products, guides..."
+                    aria-label="Search blog articles">
+
+                <button type="submit">
+                    Search
+                </button>
+
+            </form>
+
+            <p class="hero-tagline">
+                Discover. Compare. Decide.
+            </p>
+
+        </section>
+
+
+
+        <!-- Featured Article Section -->
+
+        <section class="featured-section">
+
+            <h2 class="section-title">
+                Featured Article
+            </h2>
+
+            <div id="featuredContainer">
+
+                <p>Loading featured article...</p>
+
+            </div>
+
+        </section>
+        <!-- Blog Categories -->
+        <section class="categories">
+
+            <h2>Explore by Category</h2>
+
+            <div class="category-buttons">
+
+                <button class="category-btn active" data-category="all">
+                    All Posts
+                </button>
+
+                <button class="category-btn" data-category="technology">
+                    Technology
+                </button>
+
+                <button class="category-btn" data-category="comparisons">
+                    Comparisons
+                </button>
+
+                <button class="category-btn" data-category="buying-guides">
+                    Buying Guides
+                </button>
+
+                <button class="category-btn" data-category="reviews">
+                    Product Reviews
+                </button>
+
+                <button class="category-btn" data-category="shopping-tips">
+                    Shopping Tips
+                </button>
+
+            </div>
+
+        </section>
+        <!-- Latest Blog Articles -->
+
+        <section class="blog-section">
+
+            <h2 class="section-title">
+                Latest Articles
+            </h2>
+
+            <p class="section-description">
+                Discover the latest reviews,
+                comparisons and buying guides.
+            </p>
+
+
+            <!-- Results Bar -->
+
+            <div class="results-bar">
+
+                <p id="articleCount" aria-live="polite">
+                    Loading articles...
+                </p>
+
+                <button type="button" id="clearFilters">
+                    Clear Filters
+                </button>
+
+            </div>
+
+
+            <!-- Loading Indicator -->
+
+            <div id="loadingIndicator" role="status" hidden>
+
+                <div class="spinner"></div>
+
+                <p>Loading articles...</p>
+
+            </div>
+
+
+            <!-- Dynamic Blog Cards -->
+
+            <div class="blog-grid" id="blogGrid"></div>
+
+
+            <!-- No Results -->
+
+            <div id="noResults" hidden>
+
+                <h3>No Articles Found</h3>
+
+                <p>
+                    Try another keyword or category.
+                </p>
+
+                <button type="button" id="resetFilters">
+                    Reset Filters
+                </button>
+
+            </div>
+
+
+            <!-- Error Message -->
+
+            <div id="errorMessage" role="alert" hidden>
+
+                <h3>Unable to Load Articles</h3>
+
+                <p>
+                    Please check your server connection
+                    and try again.
+                </p>
+
+                <button type="button" id="retryButton">
+                    Try Again
+                </button>
+
+            </div>
+
+        </section>
+        <!-- Newsletter Section -->
+
+        <section class="newsletter">
+
+            <h2>Stay Updated. Shop Smarter.</h2>
+
+            <p>
+                Subscribe to our newsletter for the latest
+                product reviews, comparisons, buying guides
+                and shopping tips.
+            </p>
+
+            <form id="newsletterForm" class="newsletter-form">
+
+                <input type="email" id="newsletterEmail" placeholder="Enter your email address"
+                    aria-label="Email address" required>
+
+                <button type="submit">
+                    Subscribe
+                </button>
+
+            </form>
+
+            <p class="newsletter-note">
+                No spam. Unsubscribe anytime.
+            </p>
+
+            <p id="newsletterMessage" role="status"></p>
+
+        </section>`
+
+    </main>
+    <!-- Footer Section -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <!-- About Kartelyx -->
+
+            <div class="footer-about">
+
+                <a href="#" class="logo">
+                    kartelyx
+                </a>
+
+                <h4>
+                    Intelligent Product Discovery Platform
+                </h4>
+
+                <p>
+                    Discover products, compare features
+                    and make smarter buying decisions
+                    with Kartelyx.
+                </p>
+
+                <div class="social-links">
+
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">LinkedIn</a>
+                    <a href="#">YouTube</a>
+
+                </div>
+
+            </div>
+
+            <!-- Quick Links -->
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Compare Products</a></li>
+                    <li><a href="index.html">Blog</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+
+            </div>
+
+            <!-- Categories -->
+
+            <div class="footer-links">
+
+                <h3>Categories</h3>
+
+                <ul>
+                    <li><a href="#">Technology</a></li>
+                    <li><a href="#">Comparisons</a></li>
+                    <li><a href="#">Buying Guides</a></li>
+                    <li><a href="#">Product Reviews</a></li>
+                    <li><a href="#">Shopping Tips</a></li>
+                </ul>
+
+            </div>
+
+        </div>
+
+        <!-- Copyright -->
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 Kartelyx.
+                All rights reserved.
+            </p>
+
+            <div class="legal-links">
+
+                <a href="#">Privacy Policy</a>
+
+                <a href="#">Terms &amp; Conditions</a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

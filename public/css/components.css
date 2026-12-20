@@ -1,0 +1,313 @@
+/* ======================================
+   GLOBAL COMPONENT VARIABLES
+====================================== */
+
+:root {
+    --primary-color: #14233b;
+    --secondary-color: #2563eb;
+    --accent-color: #60a5fa;
+    --light-background: #edf4ff;
+    --body-background: #f8fafc;
+    --white: #ffffff;
+    --muted-color: #64748b;
+    --border-color: #e2e8f0;
+    --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+
+/* ======================================
+   GLOBAL PAGE LAYOUT
+====================================== */
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Poppins", Arial, sans-serif;
+}
+
+main {
+    flex: 1;
+}
+
+
+/* ======================================
+   GLOBAL HEADER
+====================================== */
+
+.site-header {
+    background-color: var(--primary-color);
+}
+
+.site-navbar {
+    max-width: 1600px;
+    margin: auto;
+    padding: 20px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.site-navbar .logo {
+    color: white;
+    font-size: 28px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.site-navbar .logo span {
+    color: var(--accent-color);
+}
+
+.site-nav-links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 30px;
+}
+
+.site-nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.site-nav-links a:hover,
+.site-nav-links a.active {
+    color: var(--accent-color);
+}
+
+
+/* ======================================
+   MOBILE MENU
+====================================== */
+
+.site-menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.site-menu-toggle span {
+    display: block;
+    width: 26px;
+    height: 3px;
+    background-color: white;
+    margin: 5px 0;
+    border-radius: 3px;
+    transition: 0.3s;
+}
+
+.site-menu-toggle.open span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.site-menu-toggle.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.site-menu-toggle.open span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+
+/* ======================================
+   BLOG CARD METADATA
+====================================== */
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: var(--muted-color);
+    font-size: 12px;
+    margin-top: auto;
+    padding: 15px 0;
+}
+
+.blog-content .read-more {
+    margin-top: 0;
+}
+
+
+/* ======================================
+   CATEGORY COMPONENT
+====================================== */
+
+.category-buttons a {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.category-buttons .active {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+
+/* ======================================
+   NEWSLETTER COMPONENT
+====================================== */
+
+#newsletterMessage {
+    color: #166534;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+
+/* ======================================
+   GLOBAL FOOTER
+====================================== */
+
+.site-footer {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 55px 5% 20px;
+}
+
+.site-footer-grid {
+    max-width: 1400px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+}
+
+.site-footer-about h3 {
+    font-size: 17px;
+    margin: 15px 0;
+}
+
+.site-footer-about p {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.site-footer-links h3 {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.site-footer-links ul {
+    list-style: none;
+}
+
+.site-footer-links li {
+    margin-bottom: 12px;
+}
+
+.site-footer-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.site-footer-links a:hover {
+    color: var(--accent-color);
+}
+
+.site-footer-bottom {
+    max-width: 1400px;
+    margin: 35px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid #334155;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.site-footer-bottom p {
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+
+/* ======================================
+   ACCESSIBILITY
+====================================== */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
+
+/* ======================================
+   RESPONSIVE DESIGN
+====================================== */
+
+@media (max-width: 768px) {
+
+    .site-navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .site-menu-toggle {
+        display: block;
+    }
+
+    .site-nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 0;
+    }
+
+    .site-nav-links.open {
+        display: flex;
+    }
+
+    .site-nav-links a {
+        display: block;
+        padding: 12px;
+        text-align: center;
+    }
+
+    .site-footer-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .site-footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+/* Account navigation */
+.nav-signout {
+    margin: 0;
+}
+
+.nav-signout-button {
+    color: white;
+    background: transparent;
+    border: 1px solid #93c5fd;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.nav-signout-button:hover,
+.nav-signout-button:focus-visible {
+    background: #2563eb;
+    border-color: #2563eb;
+}

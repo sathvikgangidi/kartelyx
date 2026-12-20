@@ -1,0 +1,78 @@
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+      <!-- PWA Configuration -->
+
+<link rel="manifest" href="/manifest.json">
+
+<meta name="theme-color" content="#14233b">
+
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+
+<script src="/js/pwa.js" defer></script>
+
+<meta name="description"
+      content="<%= typeof metaDescription !== 'undefined'
+          ? metaDescription
+          : typeof platformDescription !== 'undefined'
+              ? platformDescription
+              : 'Kartelyx - Intelligent Product Discovery Platform' %>">
+
+<title>
+
+    <%= typeof title !== "undefined" ? title : appName %>
+
+</title>
+
+<!-- ======================================
+     GOOGLE FONTS
+====================================== -->
+
+<link rel="preconnect"
+      href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+<!-- ======================================
+     GLOBAL STYLESHEET
+====================================== -->
+
+<link rel="stylesheet" href="/blog/css/styles.css">
+
+<!-- ======================================
+     PAGE-SPECIFIC STYLESHEETS
+====================================== -->
+
+<% if (typeof stylesheets !== "undefined") { %>
+
+    <% stylesheets.forEach(function(stylesheet) { %>
+
+        <link rel="stylesheet" href="<%= stylesheet %>">
+
+    <% }); %>
+
+<% } %>
+
+<!-- ======================================
+     COMPONENT STYLESHEET
+====================================== -->
+
+<link rel="stylesheet" href="/css/components.css">
+
+<!-- ======================================
+     COMPONENT JAVASCRIPT
+====================================== -->
+
+<script src="/js/components.js" defer></script>

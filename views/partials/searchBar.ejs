@@ -1,0 +1,19 @@
+<form
+    class="search-box"
+    action="/blog/search"
+    method="GET">
+
+    <input
+        type="search"
+        name="q"
+        value="<%= typeof keyword !== 'undefined' ? keyword : '' %>"
+        placeholder="Search articles, products, guides..."
+        aria-label="Search blog articles">
+
+    <button type="submit">
+
+        Search
+
+    </button>
+
+</form>

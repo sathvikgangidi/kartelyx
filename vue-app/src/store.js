@@ -1,0 +1,2 @@
+import { defineStore } from 'pinia';
+export const useCompare = defineStore('compare', { state: () => ({ items: [] }), actions: { toggle(p) { if (this.items.some(x => x._id === p._id)) this.items = this.items.filter(x => x._id !== p._id); else if (this.items.length < 4 && this.items.every(x => x.category === p.category && x.currency === p.currency)) this.items.push(p); } } });

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <%- include("../partials/head", {
+
+        metaDescription: blog.description,
+
+        stylesheets: [
+
+            "/blog/css/article.css",
+
+            "/css/blog-pages.css"
+
+        ]
+
+    }) %>
+
+</head>
+
+<body>
+
+    <%- include("../partials/header") %>
+
+
+    <main class="article-container">
+
+        <!-- BREADCRUMB -->
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+
+            <a href="/">Home</a>
+
+            <span>/</span>
+
+            <a href="/blog/">Blog</a>
+
+            <span>/</span>
+
+            <a href="/blog/category/<%= encodeURIComponent(blog.category) %>">
+
+                <%= getCategoryName(blog.category) %>
+
+            </a>
+
+        </nav>
+
+
+        <a href="/blog/" class="back-btn">
+
+            &larr; Back to Blog
+
+        </a>
+
+
+        <!-- ARTICLE -->
+
+        <article class="full-article">
+
+            <span class="article-category">
+
+                <%= getCategoryName(blog.category) %>
+
+            </span>
+
+
+            <h1><%= blog.title %></h1>
+
+
+            <p class="article-subtitle">
+
+                <%= blog.description %>
+
+            </p>
+
+
+            <div class="author-info">
+
+                <div class="author-avatar">
+
+                    KX
+
+                </div>
+
+                <div>
+
+                    <h4><%= blog.author %></h4>
+
+                    <p>
+
+                        <%= formatDate(blog.date) %>
+
+                        |
+
+                        <%= blog.readingTime %> min read
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <img
+                src="<%= blog.image || '/blog/images/featured.jpg' %>"
+                alt="<%= blog.title %>"
+                class="article-banner">
+
+
+            <!-- TABLE OF CONTENTS -->
+
+            <% if (sections.length > 0) { %>
+
+                <div class="table-of-contents">
+
+                    <h3>Table of Contents</h3>
+
+                    <ol>
+
+                        <% sections.forEach(function(section, index) { %>
+
+                            <li>
+
+                                <a href="#section-<%= index + 1 %>">
+
+                                    <%= section.heading %>
+
+                                </a>
+
+                            </li>
+
+                        <% }); %>
+
+                    </ol>
+
+                </div>
+
+            <% } %>
+
+
+            <!-- ARTICLE CONTENT -->
+
+            <div class="article-body">
+
+                <% if (sections.length > 0) { %>
+
+                    <% sections.forEach(function(section, index) { %>
+
+                        <section id="section-<%= index + 1 %>">
+
+                            <h2><%= section.heading %></h2>
+
+                            <p><%= section.text %></p>
+
+                        </section>
+
+                    <% }); %>
+
+                <% } else { %>
+
+                    <h2>Overview</h2>
+
+                    <p><%= blog.description %></p>
+
+                    <p>Full article content is coming soon.</p>
+
+                <% } %>
+
+
+                <div class="recommendation">
+
+                    <h3>Kartelyx Recommendation</h3>
+
+                    <p>
+
+                        Compare product specifications,
+                        prices and customer reviews before
+                        making your purchasing decision.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- RELATED ARTICLES -->
+
+        <section class="related-section">
+
+            <h2 class="section-title">
+
+                Related Articles
+
+            </h2>
+
+
+            <% if (relatedBlogs.length > 0) { %>
+
+                <div class="related-grid">
+
+                    <% relatedBlogs.forEach(function(item) { %>
+
+                        <%- include("../partials/blogCard", {
+                            blog: item
+                        }) %>
+
+                    <% }); %>
+
+                </div>
+
+            <% } else { %>
+
+                <p>No related articles available.</p>
+
+            <% } %>
+
+        </section>
+
+    </main>
+
+
+    <%- include("../partials/footer") %>
+
+</body>
+
+</html>

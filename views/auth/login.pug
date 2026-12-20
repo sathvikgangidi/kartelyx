@@ -1,0 +1,55 @@
+extends ../layouts/account
+
+include ../mixins/formFields
+
+block content
+
+    .auth-container
+
+        .auth-card
+
+            .auth-heading
+
+                span.auth-badge KX
+
+                h1 Welcome Back
+
+                p Sign in to your Kartelyx account.
+
+
+            form#loginForm.auth-form(method="POST" action="/auth/login")
+
+                input(type="hidden" name="_csrf" value=csrfToken)
+                +formField("Email Address", "email", "email", "Enter your email", "email")
+
+                +passwordField("Password", "password", "Enter your password", "current-password")
+
+
+                .form-options
+
+                    label.checkbox-label
+
+                        input(type="checkbox" name="rememberMe")
+
+                        span Remember me
+
+
+                    a(href="/auth/forgot-password") Forgot password?
+
+
+                button.auth-btn(type="submit") Sign In
+
+                p#loginMessage.form-message(class=messageType role="status")= message
+
+
+            .auth-divider
+
+                span New to Kartelyx?
+
+
+            a.secondary-auth-btn(href="/auth/register") Create an Account
+
+
+            p.auth-note
+
+                | Discover products, compare prices and make smarter decisions.

@@ -1,0 +1,76 @@
+extends ../layouts/account
+
+include ../mixins/formFields
+
+block content
+
+    .auth-container
+
+        .auth-card
+
+            .auth-heading
+
+                span.auth-badge KX
+
+                h1 Create Account
+
+                p Join Kartelyx and start shopping smarter.
+
+
+            form#registerForm.auth-form(method="POST" action="/auth/register")
+
+                input(type="hidden" name="_csrf" value=csrfToken)
+                +formField("Full Name", "fullName", "text", "Enter your full name", "name")
+
+                +formField("Email Address", "email", "email", "Enter your email", "email")
+
+                +passwordField("Password", "password", "Create a password", "new-password")
+
+
+                .password-strength
+
+                    .strength-track
+
+                        #strengthBar.strength-bar
+
+                    p#strengthText Password strength
+
+
+                .password-requirements
+
+                    p Password must contain:
+
+                    ul
+
+                        li#lengthRule 8–128 characters
+
+                        li#uppercaseRule One uppercase letter
+
+                        li#lowercaseRule One lowercase letter
+
+                        li#numberRule One number
+
+                        li#specialRule One special character
+
+
+                +passwordField("Confirm Password", "confirmPassword", "Confirm your password", "new-password")
+
+
+                label.checkbox-label
+
+                    input#terms(type="checkbox" name="terms" required)
+
+                    span I agree to the account requirements.
+
+
+                button.auth-btn(type="submit") Create Account
+
+                p#registerMessage.form-message(class=messageType role="status")= message
+
+
+            .auth-divider
+
+                span Already have an account?
+
+
+            a.secondary-auth-btn(href="/auth/login") Sign In

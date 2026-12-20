@@ -1,0 +1,110 @@
+<footer class="site-footer">
+
+    <div class="site-footer-grid">
+
+        <div class="site-footer-about">
+
+            <a href="/" class="logo">
+
+                Kartel<span>yx</span>
+
+            </a>
+
+            <h3><%= platformDescription %></h3>
+
+            <p>
+
+                Discover products, analyze specifications,
+                compare prices and make informed
+                purchasing decisions.
+
+            </p>
+
+            <p><%= tagline %></p>
+
+        </div>
+
+
+        <div class="site-footer-links">
+
+            <h3>Quick Links</h3>
+
+            <ul>
+
+                <% navigation.forEach(function(item) { %>
+
+                    <li>
+
+                        <a href="<%= item.url %>">
+
+                            <%= item.name %>
+
+                        </a>
+
+                    </li>
+
+                <% }); %>
+
+            </ul>
+
+        </div>
+
+
+        <div class="site-footer-links">
+
+            <h3>Blog Categories</h3>
+
+            <ul>
+
+                <li>
+                    <a href="/blog/category/technology">
+                        Technology
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/blog/category/comparisons">
+                        Comparisons
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/blog/category/buying-guides">
+                        Buying Guides
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/blog/category/reviews">
+                        Product Reviews
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/blog/category/shopping-tips">
+                        Shopping Tips
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <div class="site-footer-bottom">
+
+        <p>
+
+            &copy; <%= year %> <%= appName %>.
+
+            All rights reserved.
+
+        </p>
+
+        <p><%= tagline %></p>
+
+    </div>
+
+</footer>

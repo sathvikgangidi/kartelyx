@@ -1,0 +1,30 @@
+<section class="categories">
+
+    <h2>Explore by Category</h2>
+
+    <div class="category-buttons">
+
+        <a
+            href="/blog/"
+            class="category-btn <%= activeCategory === 'all' ? 'active' : '' %>">
+
+            All Posts
+
+        </a>
+
+
+        <% categories.forEach(function(category) { %>
+
+            <a
+                href="/blog/category/<%= category.slug %>"
+                class="category-btn <%= activeCategory === category.slug ? 'active' : '' %>">
+
+                <%= category.name %>
+
+            </a>
+
+        <% }); %>
+
+    </div>
+
+</section>

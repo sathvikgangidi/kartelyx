@@ -1,0 +1,82 @@
+extends ../layouts/account
+
+block content
+
+    .profile-container
+
+        .profile-card
+
+            .profile-banner
+
+            .profile-information
+
+                .profile-avatar= user.initials
+
+                h1= user.fullName
+
+                p= user.email
+
+                span.profile-status Signed In
+
+
+            .profile-details
+
+                h2 Personal Information
+
+                .profile-grid
+
+                    .profile-item
+
+                        span Full Name
+
+                        strong= user.fullName
+
+                    .profile-item
+
+                        span Email Address
+
+                        strong= user.email
+
+                    .profile-item
+
+                        span Account Type
+
+                        strong= user.role
+
+                    .profile-item
+
+                        span Member Since
+
+                        strong= user.joinedDate
+
+
+            .profile-statistics
+
+                h2 Account Activity
+
+                .statistics-grid
+
+                    .stat-card
+
+                        h3= user.savedProducts
+
+                        p Saved Products
+
+
+                    .stat-card
+
+                        h3= user.savedArticles
+
+                        p Saved Articles
+
+
+            .profile-actions
+
+                a.auth-btn(href="/#products") Explore Products
+
+                a.secondary-auth-btn(href="/blog/") Explore Blog
+
+
+                form.profile-signout(method="POST" action="/auth/logout")
+                    input(type="hidden" name="_csrf" value=csrfToken)
+                    button.secondary-auth-btn.signout-btn(type="submit") Sign Out

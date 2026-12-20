@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <%- include("../partials/head", {
+        stylesheets: ["/css/blog-pages.css"]
+    }) %>
+
+</head>
+
+<body>
+
+    <%- include("../partials/header") %>
+
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <span class="hero-label">
+
+                Welcome to the Kartelyx Blog
+
+            </span>
+
+            <h1>
+
+                Discover More.
+
+                <span>Shop Smarter.</span>
+
+            </h1>
+
+            <p class="hero-description">
+
+                Explore product reviews, comparisons,
+                buying guides and smart shopping tips.
+
+            </p>
+
+            <%- include("../partials/searchBar", {
+                keyword: ""
+            }) %>
+
+            <p class="hero-tagline">
+
+                <%= tagline %>
+
+            </p>
+
+        </section>
+
+
+        <!-- CATEGORIES -->
+
+        <%- include("../partials/categories", {
+            activeCategory: "all"
+        }) %>
+
+
+        <!-- FEATURED ARTICLES -->
+
+        <section class="featured-section">
+
+            <h2 class="section-title">
+
+                Featured Articles
+
+            </h2>
+
+
+            <% if (featuredBlogs.length === 0) { %>
+
+                <p>No featured articles available.</p>
+
+            <% } %>
+
+
+            <% featuredBlogs.forEach(function(blog) { %>
+
+                <article class="featured-card">
+
+                    <div class="featured-image">
+
+                        <img
+                            src="<%= blog.image || '/blog/images/featured.jpg' %>"
+                            alt="<%= blog.title %>">
+
+                    </div>
+
+
+                    <div class="featured-content">
+
+                        <div class="article-meta">
+
+                            <span class="article-category">
+
+                                <%= getCategoryName(blog.category) %>
+
+                            </span>
+
+                            <span class="reading-time">
+
+                                <%= blog.readingTime %> min read
+
+                            </span>
+
+                        </div>
+
+
+                        <h2><%= blog.title %></h2>
+
+                        <p class="article-description">
+
+                            <%= blog.description %>
+
+                        </p>
+
+
+                        <div class="author-info">
+
+                            <div class="author-avatar">
+
+                                KX
+
+                            </div>
+
+                            <div>
+
+                                <h4><%= blog.author %></h4>
+
+                                <p><%= formatDate(blog.date) %></p>
+
+                            </div>
+
+                        </div>
+
+
+                        <a
+                            href="/blog/article/<%= encodeURIComponent(blog.slug) %>"
+                            class="read-btn">
+
+                            Read Article &rarr;
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            <% }); %>
+
+        </section>
+
+
+        <!-- LATEST ARTICLES -->
+
+        <section class="blog-section">
+
+            <h2 class="section-title">
+
+                Latest Articles
+
+            </h2>
+
+            <p class="section-description">
+
+                Discover our latest reviews and buying guides.
+
+            </p>
+
+            <p class="result-count">
+
+                Showing <%= latestBlogs.length %> articles
+
+            </p>
+
+
+            <% if (latestBlogs.length > 0) { %>
+
+                <div class="blog-grid">
+
+                    <% latestBlogs.forEach(function(blog) { %>
+
+                        <%- include("../partials/blogCard", {
+                            blog: blog
+                        }) %>
+
+                    <% }); %>
+
+                </div>
+
+            <% } else { %>
+
+                <div class="empty-state">
+
+                    <h3>No Articles Available</h3>
+
+                    <p>New articles will appear here.</p>
+
+                </div>
+
+            <% } %>
+
+        </section>
+
+
+        <!-- NEWSLETTER -->
+
+        <%- include("../partials/newsletter") %>
+
+    </main>
+
+
+    <%- include("../partials/footer") %>
+
+</body>
+
+</html>

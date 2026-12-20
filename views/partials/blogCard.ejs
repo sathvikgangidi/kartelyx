@@ -1,0 +1,55 @@
+<article class="blog-card">
+
+    <img
+        src="<%= blog.image || '/blog/images/featured.jpg' %>"
+        alt="<%= blog.title %>"
+        loading="lazy">
+
+
+    <div class="blog-content">
+
+        <span class="article-category">
+
+            <%= typeof getCategoryName === "function"
+                ? getCategoryName(blog.category)
+                : blog.category.replace(/-/g, " ") %>
+
+        </span>
+
+
+        <h3><%= blog.title %></h3>
+
+
+        <p><%= blog.description %></p>
+
+
+        <div class="card-meta">
+
+            <span>
+
+                <%= typeof formatDate === "function"
+                    ? formatDate(blog.date)
+                    : blog.date %>
+
+            </span>
+
+            <span>
+
+                <%= blog.readingTime %> min read
+
+            </span>
+
+        </div>
+
+
+        <a
+            href="/blog/article/<%= encodeURIComponent(blog.slug) %>"
+            class="read-more">
+
+            Read More &rarr;
+
+        </a>
+
+    </div>
+
+</article>

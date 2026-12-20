@@ -1,0 +1,209 @@
+/* ======================================
+   KARTELYX ERROR PAGES
+====================================== */
+
+:root {
+    --primary-color: #14233b;
+    --secondary-color: #2563eb;
+    --accent-color: #60a5fa;
+    --background-color: #f8fafc;
+    --white: #ffffff;
+    --muted-color: #64748b;
+    --danger-color: #dc2626;
+}
+
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--primary-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.6;
+}
+
+
+/* HEADER */
+
+.error-header {
+    background-color: var(--primary-color);
+    padding: 20px 5%;
+}
+
+.logo {
+    color: var(--white);
+    font-size: 30px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--accent-color);
+}
+
+
+/* MAIN CONTAINER */
+
+.error-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+}
+
+
+/* ERROR CARD */
+
+.error-card {
+    background-color: var(--white);
+    width: 100%;
+    max-width: 700px;
+    padding: 50px 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+
+/* ERROR CODE */
+
+.error-code {
+    font-size: 120px;
+    font-weight: 800;
+    color: var(--secondary-color);
+    line-height: 1.2;
+}
+
+.server-error {
+    color: var(--danger-color);
+}
+
+.error-label {
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: var(--muted-color);
+    font-weight: 600;
+}
+
+.error-card h1 {
+    font-size: 32px;
+    margin: 20px 0;
+}
+
+.error-card p {
+    color: var(--muted-color);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+
+/* BUTTONS */
+
+.error-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.primary-btn,
+.secondary-btn {
+    padding: 13px 25px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.primary-btn {
+    background-color: var(--secondary-color);
+    color: var(--white);
+    border: 2px solid var(--secondary-color);
+}
+
+.primary-btn:hover {
+    background-color: #1d4ed8;
+}
+
+.secondary-btn {
+    border: 2px solid var(--secondary-color);
+    color: var(--secondary-color);
+}
+
+.secondary-btn:hover {
+    background-color: var(--secondary-color);
+    color: var(--white);
+}
+
+a:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 4px;
+}
+
+
+/* DIVIDER */
+
+.error-divider {
+    height: 1px;
+    background-color: #e2e8f0;
+    margin: 30px 0;
+}
+
+.tagline {
+    font-size: 14px !important;
+}
+
+
+/* FOOTER */
+
+.error-footer {
+    background-color: var(--primary-color);
+    color: #cbd5e1;
+    text-align: center;
+    padding: 25px 20px;
+    font-size: 14px;
+}
+
+.error-footer p {
+    margin: 5px 0;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .error-code {
+        font-size: 90px;
+    }
+
+    .error-card {
+        padding: 35px 20px;
+    }
+
+    .error-card h1 {
+        font-size: 25px;
+    }
+
+    .error-actions {
+        flex-direction: column;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        width: 100%;
+    }
+
+}

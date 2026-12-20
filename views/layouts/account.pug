@@ -1,0 +1,105 @@
+doctype html
+html(lang="en")
+
+    head
+
+        meta(charset="UTF-8")
+
+        meta(name="viewport" content="width=device-width, initial-scale=1.0")
+                link(rel="manifest" href="/manifest.json")
+
+        meta(name="theme-color" content="#14233b")
+
+        meta(name="mobile-web-app-capable" content="yes")
+
+        link(rel="apple-touch-icon" href="/icons/icon-192.png")
+
+        script(src="/js/pwa.js" defer)
+
+        meta(name="description" content=platformDescription)
+
+        title= title
+
+        link(rel="preconnect" href="https://fonts.googleapis.com")
+
+        link(rel="preconnect" href="https://fonts.gstatic.com" crossorigin)
+
+        link(href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet")
+
+        link(rel="stylesheet" href="/blog/css/styles.css")
+
+        link(rel="stylesheet" href="/css/components.css")
+
+        link(rel="stylesheet" href="/css/auth.css")
+
+        script(src="/js/components.js" defer)
+
+        script(src="/js/auth.js" defer)
+
+        block styles
+
+    body
+
+        //- GLOBAL HEADER
+
+        header.site-header
+
+            nav.site-navbar
+
+                a.logo(href="/")
+                    | Kartel
+                    span yx
+
+                button.site-menu-toggle#siteMenuToggle(
+                    type="button"
+                    aria-label="Toggle navigation"
+                    aria-controls="siteNavLinks"
+                    aria-expanded="false"
+                )
+                    span
+                    span
+                    span
+
+                ul.site-nav-links#siteNavLinks
+
+                    each item in navigation
+
+                        li
+
+                            a(
+                                href=item.url
+                                class=currentPath === item.url ? "active" : ""
+                            )= item.name
+
+                    if isSignedIn
+                        li
+                            form.nav-signout(method="POST" action="/auth/logout")
+                                input(type="hidden" name="_csrf" value=csrfToken)
+                                button.nav-signout-button(type="submit") Sign Out
+
+
+        //- DYNAMIC PAGE CONTENT
+
+        main.account-main
+
+            block content
+
+
+        //- GLOBAL FOOTER
+
+        footer.site-footer
+
+            .account-footer
+
+                a.logo(href="/")
+                    | Kartel
+                    span yx
+
+                h3= platformDescription
+
+                p= tagline
+
+                p © #{year} #{appName}. All rights reserved.
+
+
+        block scripts

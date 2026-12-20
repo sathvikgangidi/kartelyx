@@ -1,0 +1,53 @@
+<header class="site-header">
+
+    <nav class="site-navbar">
+
+        <a href="/" class="logo">
+
+            Kartel<span>yx PRO</span>
+
+        </a>
+
+        <button type="button" class="site-menu-toggle" id="siteMenuToggle" aria-label="Toggle navigation"
+            aria-controls="siteNavLinks" aria-expanded="false">
+
+            <span></span>
+
+            <span></span>
+
+            <span></span>
+
+        </button>
+
+        <ul class="site-nav-links" id="siteNavLinks">
+
+            <% navigation.forEach(function(item) { %>
+
+                <% const isActive=item.url==="/blog/" ? currentPath==="/blog" || currentPath.startsWith("/blog/") :
+                    currentPath===item.url; %>
+
+                    <li>
+
+                        <a href="<%= item.url %>" class="<%= isActive ? 'active' : '' %>">
+
+                            <%= item.name %>
+
+                        </a>
+
+                    </li>
+
+                    <% }); %>
+
+            <% if (isSignedIn) { %>
+                <li>
+                    <form class="nav-signout" method="POST" action="/auth/logout">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <button class="nav-signout-button" type="submit">Sign Out</button>
+                    </form>
+                </li>
+            <% } %>
+        </ul>
+
+    </nav>
+
+</header>

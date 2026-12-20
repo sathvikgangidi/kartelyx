@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <%- include("../partials/head", {
+        stylesheets: ["/css/blog-pages.css"]
+    }) %>
+
+</head>
+
+<body>
+
+    <%- include("../partials/header") %>
+
+
+    <main>
+
+        <section class="page-banner">
+
+            <h1>Search Articles</h1>
+
+            <p>
+
+                Find product reviews, comparisons
+                and buying guides.
+
+            </p>
+
+            <%- include("../partials/searchBar", {
+                keyword: keyword
+            }) %>
+
+        </section>
+
+
+        <section class="blog-section">
+
+            <a href="/blog/" class="back-btn">
+
+                &larr; Back to Blog
+
+            </a>
+
+            <h2 class="section-title">
+
+                Search Results
+
+            </h2>
+
+
+            <% if (keyword) { %>
+
+                <p class="result-count">
+
+                    Found <%= results.length %> articles
+
+                    for "<%= keyword %>"
+
+                </p>
+
+            <% } else { %>
+
+                <p class="result-count">
+
+                    Showing all <%= results.length %> articles
+
+                </p>
+
+            <% } %>
+
+
+            <% if (results.length > 0) { %>
+
+                <div class="blog-grid">
+
+                    <% results.forEach(function(blog) { %>
+
+                        <%- include("../partials/blogCard", {
+                            blog: blog
+                        }) %>
+
+                    <% }); %>
+
+                </div>
+
+            <% } else { %>
+
+                <div class="empty-state">
+
+                    <h2>No Articles Found</h2>
+
+                    <p>
+
+                        Try searching with another keyword.
+
+                    </p>
+
+                    <a href="/blog/" class="read-btn">
+
+                        Browse All Articles
+
+                    </a>
+
+                </div>
+
+            <% } %>
+
+        </section>
+
+    </main>
+
+
+    <%- include("../partials/footer") %>
+
+</body>
+
+</html>

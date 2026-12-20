@@ -1,0 +1,41 @@
+mixin formField(labelText, fieldName, fieldType, placeholderText, autocompleteValue)
+
+    .form-group
+
+        label(for=fieldName)= labelText
+
+        input(
+            type=fieldType
+            id=fieldName
+            name=fieldName
+            placeholder=placeholderText
+            autocomplete=autocompleteValue
+            maxlength=fieldType === "email" ? 254 : 100
+            required
+        )
+
+
+mixin passwordField(labelText, fieldName, placeholderText, autocompleteValue)
+
+    .form-group
+
+        label(for=fieldName)= labelText
+
+        .password-wrapper
+
+            input(
+                type="password"
+                id=fieldName
+                name=fieldName
+                placeholder=placeholderText
+                autocomplete=autocompleteValue
+                maxlength=128
+                required
+            )
+
+            button.password-toggle(
+                type="button"
+                data-target=fieldName
+                aria-label="Show password"
+                aria-pressed="false"
+            ) Show
