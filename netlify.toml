@@ -5,7 +5,12 @@
 [functions]
   node_bundler = "esbuild"
   external_node_modules = ["express", "ejs", "pug", "mongoose"]
-  included_files = ["views/**", "assets/**", "errors/**", "data/**"]
+  included_files = [
+    "views/**/*",
+    "blog/**/*",
+    "errors/**/*",
+    "data/**/*"
+  ]
 
 [[redirects]]
   from = "/*"

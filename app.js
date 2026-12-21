@@ -23,7 +23,7 @@ const app = express();
 // Template engines
 app.disable("x-powered-by");
 app.set("view engine", "ejs");
-app.set("views", path.join(__dirname, "views"));
+app.set("views", path.join(process.cwd(), "views"));
 app.engine("pug", require("pug").__express);
 
 // Request logging and static assets (no session query for CSS or images)
